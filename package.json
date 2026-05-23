@@ -1,0 +1,9 @@
+{
+  "name": "polyedge-arbitrage-workstation",
+  "version": "1.0.0",
+  "description": "Simulation-first prediction market arbitrage scanner and constraint lab",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

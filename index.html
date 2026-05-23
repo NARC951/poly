@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PolyEdge Arbitrage Workstation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <section class="commercial-screen" id="commercial-screen">
+    <div class="commercial-card">
+      <div class="commercial-copy">
+        <div class="brand inline">
+          <div class="brand-mark">PE</div>
+          <div>
+            <strong>PolyEdge</strong>
+            <span>Commercial Access</span>
+          </div>
+        </div>
+        <h1>Sell access to the scanner.</h1>
+        <p>Accounts, subscription gating, Stripe Checkout, and a local dev activation flow are now wired into the app.</p>
+        <ul>
+          <li>Dashboard access requires an active subscription.</li>
+          <li>Checkout uses Stripe Billing subscriptions.</li>
+          <li>Scanner endpoints are protected server-side.</li>
+        </ul>
+      </div>
+
+      <div class="auth-box" id="auth-box">
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="login-tab" type="button">Sign in</button>
+          <button class="auth-tab" id="signup-tab" type="button">Sign up</button>
+        </div>
+        <label for="auth-email">Email</label>
+        <input id="auth-email" type="email" autocomplete="email" placeholder="you@example.com">
+        <label for="auth-password">Password</label>
+        <input id="auth-password" type="password" autocomplete="current-password" placeholder="8+ characters">
+        <button class="primary-btn full" id="auth-submit" type="button">Sign in</button>
+        <p class="auth-message" id="auth-message">Use an account to manage billing and access.</p>
+      </div>
+
+      <div class="billing-box hidden" id="billing-box">
+        <span class="plan-label">PolyEdge Pro</span>
+        <strong>Subscription required</strong>
+        <p id="billing-message">Activate billing to unlock the workstation.</p>
+        <button class="primary-btn full" id="checkout-btn" type="button">Subscribe with Stripe</button>
+        <button class="ghost-btn full" id="dev-activate-btn" type="button">Dev Activate</button>
+        <button class="ghost-btn full" id="logout-btn" type="button">Log out</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">PE</div>
+        <div>
+          <strong>PolyEdge</strong>
+          <span>Simulation Desk</span>
+        </div>
+      </div>
+      <nav class="nav-list" aria-label="Primary">
+        <button class="nav-item active" type="button">Market Scanner</button>
+        <button class="nav-item" type="button">Constraint Lab</button>
+        <button class="nav-item" type="button">Order Book</button>
+        <button class="nav-item" type="button">Risk Monitor</button>
+      </nav>
+      <div class="guardrail">
+        <span>Mode</span>
+        <strong>Simulation Only</strong>
+        <p>No live orders are sent. Use this to research and validate opportunities before any regulated trading workflow.</p>
+      </div>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div>
+          <h1>Prediction Market Arbitrage Workstation</h1>
+          <p>Scan bundled outcomes, model logical dependencies, and stress-test fills against depth.</p>
+        </div>
+        <div class="top-actions">
+          <button class="ghost-btn" id="portal-btn" type="button">Billing</button>
+          <button class="ghost-btn" id="app-logout-btn" type="button">Log out</button>
+          <button class="ghost-btn" id="load-live-btn" type="button">Load Public Markets</button>
+          <button class="primary-btn" id="refresh-btn" type="button">Run Scan</button>
+        </div>
+      </header>
+
+      <section class="metric-strip" aria-label="Scanner summary">
+        <article class="metric">
+          <span>Opportunities</span>
+          <strong id="metric-opportunities">0</strong>
+        </article>
+        <article class="metric">
+          <span>Guaranteed Edge</span>
+          <strong id="metric-edge">$0.00</strong>
+        </article>
+        <article class="metric">
+          <span>Bregman Gap</span>
+          <strong id="metric-gap">0.0000</strong>
+        </article>
+        <article class="metric">
+          <span>Frank-Wolfe Iterations</span>
+          <strong id="metric-iterations">0</strong>
+        </article>
+      </section>
+
+      <section class="tool-grid">
+        <section class="panel scanner-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Detected Opportunities</h2>
+              <p id="market-source">Seeded research dataset</p>
+            </div>
+            <div class="segmented" role="tablist" aria-label="Opportunity filter">
+              <button class="segment active" data-filter="all" type="button">All</button>
+              <button class="segment" data-filter="single" type="button">Single</button>
+              <button class="segment" data-filter="bundle" type="button">Bundle</button>
+              <button class="segment" data-filter="dependency" type="button">Dependency</button>
+            </div>
+          </div>
+          <div class="opportunity-table" id="opportunity-table"></div>
+        </section>
+
+        <section class="panel inspector-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Execution Simulation</h2>
+              <p>Depth-capped, slippage-aware sizing</p>
+            </div>
+          </div>
+          <div class="sim-card">
+            <label for="capital-input">Capital</label>
+            <input id="capital-input" type="number" min="10" step="10" value="5000">
+          </div>
+          <div class="sim-card">
+            <label for="depth-slider">Depth cap</label>
+            <div class="range-row">
+              <input id="depth-slider" type="range" min="10" max="100" value="50">
+              <strong id="depth-value">50%</strong>
+            </div>
+          </div>
+          <div class="sim-card">
+            <label for="profit-floor">Profit floor</label>
+            <input id="profit-floor" type="number" min="0" step="0.01" value="0.05">
+          </div>
+          <div class="execution-result" id="execution-result">
+            <span>Select an opportunity</span>
+            <strong>No simulation yet</strong>
+          </div>
+        </section>
+      </section>
+
+      <section class="lower-grid">
+        <section class="panel graph-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Constraint Lab</h2>
+              <p>Encode relations the market UI does not know</p>
+            </div>
+            <button class="ghost-btn small" id="add-constraint-btn" type="button">Add Rule</button>
+          </div>
+          <div class="constraint-form">
+            <select id="left-market"></select>
+            <select id="relation">
+              <option value="implies">implies</option>
+              <option value="mutually_exclusive">mutually exclusive with</option>
+            </select>
+            <select id="right-market"></select>
+          </div>
+          <div class="constraint-list" id="constraint-list"></div>
+        </section>
+
+        <section class="panel orderbook-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Market Book</h2>
+              <p>Top conditions and synthetic depth</p>
+            </div>
+          </div>
+          <div class="market-list" id="market-list"></div>
+        </section>
+
+        <section class="panel log-panel">
+          <div class="panel-header">
+            <div>
+              <h2>Event Log</h2>
+              <p>Scanner pipeline</p>
+            </div>
+          </div>
+          <div class="event-log" id="event-log"></div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
